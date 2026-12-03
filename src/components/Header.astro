@@ -1,7 +1,9 @@
 ---
 import Logo from './Logo.astro';
 import Icon from './Icon.astro';
+import fs from 'node:fs';
 import { t, url, other, type Lang } from '../lib/i18n';
+import { downloadsFor } from '../lib/downloads';
 
 interface Props { lang: Lang; path: string; solid?: boolean }
 const { lang, path, solid = false } = Astro.props;
@@ -10,17 +12,26 @@ const links = [
   { key: 'products', href: url(lang, 'products') },
   { key: 'about', href: url(lang, 'about') },
   { key: 'quality', href: url(lang, 'quality') },
-  { key: 'downloads', href: url(lang, 'downloads') },
+  ...(downloadsFor(lang).any ? [{ key: 'downloads', href: url(lang, 'downloads') }] : []),
   { key: 'contact', href: url(lang, 'contact') },
-] as const;
+] as { key: 'products' | 'about' | 'quality' | 'downloads' | 'contact'; href: string }[];
+// An approved Arabic logo dropped in at public/brand/logo-ar.svg replaces the typed company name.
+const arLogo = lang === 'ar' && fs.existsSync('public/brand/logo-ar.svg');
 const current = url(lang, path);
 const isActive = (href: string) => (href === url(lang) ? current === href : current.startsWith(href));
 ---
 <header class:list={['site-header', { 'is-solid': solid }]} data-header data-always-solid={solid ? '' : undefined}>
   <div class="site-header__bar wrap">
-    <a class="site-header__logo" href={url(lang)} aria-label={d.meta.siteName}>
-      <Logo variant="white" class="logo-on-dark" />
-      <Logo variant="primary" class="logo-on-light" />
+    <a class="site-header__brand" href={url(lang)} aria-label={d.meta.siteName}>
+      <span class="site-header__logo">
+        <Logo variant="white" class="logo-on-dark" />
+        <Logo variant="primary" class="logo-on-light" />
+      </span>
+      {arLogo ? (
+        <img class="site-header__arlogo" src="/brand/logo-ar.svg" alt="" />
+      ) : (
+        <span class="site-header__name" aria-hidden="true">{d.meta.siteName}</span>
+      )}
     </a>
 
     <nav class="site-nav" aria-label={d.nav.menu}>
@@ -102,11 +113,43 @@ const isActive = (href: string) => (href === url(lang) ? current === href : curr
     gap: 24px;
     height: var(--header-h);
   }
+  .site-header__brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex: none;
+    text-decoration: none;
+  }
   .site-header__logo {
     position: relative;
     display: block;
     width: 118px;
     flex: none;
+  }
+  /* company name, separated from the logo by a rule so it never reads as part of the mark */
+  .site-header__name {
+    padding-inline-start: 14px;
+    border-inline-start: 1px solid currentColor;
+    font-size: 1.05rem;
+    font-weight: 700;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+  .site-header__arlogo {
+    height: 40px;
+    width: auto;
+  }
+  @media (max-width: 400px) {
+    .site-header__logo {
+      width: 96px;
+    }
+    .site-header__name {
+      font-size: 0.92rem;
+      padding-inline-start: 10px;
+    }
+    .site-header__brand {
+      gap: 10px;
+    }
   }
   .site-header__logo :global(.logo) {
     width: 100%;

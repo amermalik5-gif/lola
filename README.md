@@ -19,7 +19,8 @@ npm run preview   # serve dist/ locally
 | `/products/` | `/en/products/` | Products (filter by `?c=basin\|shower\|kitchen\|accessories\|soon`) |
 | `/products/<slug>/` | `/en/products/<slug>/` | Product detail |
 | `/quality/` | `/en/quality/` | Quality & certification |
-| `/downloads/` | `/en/downloads/` | Catalogue, guides, datasheets |
+| `/downloads/` | `/en/downloads/` | Catalogue, guides, datasheets (only built once a file exists) |
+| `/catalog/` | `/en/catalog/` | Product catalogue PDF; **not in the navigation**, share the link directly |
 | `/contact/` | `/en/contact/` | Contact form, WhatsApp, map |
 
 Every page has `hreflang` alternates, per-language titles and descriptions, Open Graph tags,
@@ -34,7 +35,28 @@ All text lives in `content/`:
 | --- | --- |
 | `content/ar.json` / `content/en.json` | Every string on the site, per language |
 | `content/products.json` | The product range (one entry per product) |
-| `content/site.json` | Phone, WhatsApp, email, address, map, social links, form settings |
+| `content/site.json` | Phone, WhatsApp, email, address, map, social links, form settings, catalogue file, feature flags |
+| `content/certifications.json` | Certificates and licenses (Saudi Made, ISO, SASO, GCC export, CR, industrial license, civil defense) |
+
+### Certificates and licenses
+
+Every item starts with `"published": false` and stays invisible. When the client sends a file:
+put it in `public/certificates/`, set `image` (a JPG/PNG/WebP shown in the gallery and opened in a
+lightbox) and/or `file` (a PDF opened in a new tab), then set `"published": true`. The gallery
+appears on Home (strip), About and Quality (grid) as soon as one item is published.
+
+### Catalogue page
+
+`content/site.json → catalog.file`, e.g. `"/files/loaloah-catalogue.pdf"` with the PDF in
+`public/files/`. Replace the PDF (same name) to update it; the `/catalog` link never changes.
+While `file` is empty the page offers to send the catalogue on request instead.
+
+### Feature flags
+
+`content/site.json → features.factorySteps` switches the home page "inside the factory"
+manufacturing-steps section (materials → machining → finishing → assembly → testing → packaging).
+It is `false` until the client approves the copy; set it to `true` to show it, or delete the
+section in `src/pages/[...locale]/index.astro` to drop it for good.
 
 ### Products
 
@@ -58,14 +80,17 @@ Each product is one entry in `items` in `content/products.json`:
 ```
 
 - `category` — `basin`, `shower` (bath & shower), `kitchen` or `accessories`.
-- `status` — `available`, or `soon` for the catalogue's "coming soon" items (gold badge, own filter tab,
-  "notify me" button instead of a quote).
+- `published` — only `true` products appear anywhere on the site. The catalogue's coloured and accessory
+  items are kept with `false` until they are ready (the site shows no "coming soon" labels).
+- Products offered only in coloured finishes (`matte-black`, `gold`, `rose-gold`) are listed in their own
+  "Coloured finishes" section, never mixed with the chrome range.
 - `code` — the catalogue code, or `null` where the catalogue has none yet.
 - Mixers (basin / shower / kitchen) automatically get the shared specs in `defaults.mixerSpecs`.
 - `featured: true` puts the product in the home page carousel.
-- **Photos** live in `public/products/` as WebP, 1000×1100 (studio shots on grey; catalogue shots on white), each with a 500×550 copy named
-  `<name>-500.webp` (used on phones). To add or replace one, provide both sizes and point `images`
-  at the large one; extra images show as thumbnails.
+- **Photos** are named by SKU: `public/products/<sku>.webp` (1000×1100) plus `<sku>-500.webp`
+  (500×550, used on phones). Chrome products sit on **white**. To swap in the new shots with the logo
+  on the handle, overwrite both files per SKU; no data change is needed. Extra images in `images`
+  show as thumbnails.
 - **Datasheets:** put PDFs in `public/downloads/` and set e.g. `"ar": "/downloads/B01-35-ar.pdf"`.
   Until a file is set, the site shows "coming soon" with a request link.
 
@@ -124,18 +149,15 @@ publish `dist`). For Vercel or Cloudflare Pages, use the same build command and 
 
 ## Content to confirm before launch
 
-These are placeholders or need sign-off. Each is in `content/` unless noted.
-
-- [ ] Phone, WhatsApp number, email, factory address, map link (`site.json`)
-- [ ] Social media handles (`site.json`); the strategy notes they still need reserving
-- [ ] Codes for the items the catalogue lists without one: Sleek Basin Mixer and the six coming-soon items
-- [ ] Higher-resolution product photos (the catalogue images are 500–1000 px)
-- [ ] Factory photography (the site shows labelled placeholders)
-- [ ] Cartridge "250,000 cycles" — publish only with the lab report
-- [ ] Warranty length (the site says "written warranty"; the social mock-up shows 10 years)
-- [ ] Certification status (SASO, SABER, ISO 9001, Saudi Made, G-Mark) — update `status` to
-      `certified` as each is issued
-- [ ] "Manufacturing experience since 1996" and "founded 2023" (from the strategy)
-- [ ] Arabic version of "Built on Trust" (the strategy proposes «مبنيّة على الثقة», pending approval)
-- [ ] Working hours
+- [ ] Phone, WhatsApp Business number, email, factory address, map link (`content/site.json`)
+- [ ] Social media handles (`content/site.json`)
+- [ ] Approved Arabic logo: drop it at `public/brand/logo-ar.svg` and the header uses it in place of the
+      typed company name
+- [ ] Catalogue PDF (`content/site.json → catalog.file`)
+- [ ] Certificate and license files (`content/certifications.json`)
+- [ ] New product photos with the logo on the back of the handle (overwrite per SKU)
+- [ ] Coloured-finish and accessory products: set `published: true` when ready
+- [ ] "Inside the factory" steps copy, then `features.factorySteps: true`
+- [ ] Cartridge "250,000 cycles": publish only with the lab report
+- [ ] Warranty length (the site says "written warranty")
 - [ ] Expo Arabic web-font licence

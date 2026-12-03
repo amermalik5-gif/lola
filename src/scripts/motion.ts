@@ -17,14 +17,19 @@ let lenis: Lenis | null = null;
 let holdHeader = false;
 let refreshHeader = () => {};
 if (!reduced) {
-  lenis = new Lenis({ lerp: 0.11, wheelMultiplier: 0.95 });
+  // in-page anchor links (#certificates etc.) scroll smoothly and stop below the fixed header
+  lenis = new Lenis({ lerp: 0.11, wheelMultiplier: 0.95, anchors: { offset: -96 } });
   lenis.on('scroll', ScrollTrigger.update);
   gsap.ticker.add((time) => lenis!.raf(time * 1000));
   gsap.ticker.lagSmoothing(0);
 }
 /** Page scripts scroll through Lenis when it is running, so the two never disagree. */
 export function scrollToY(y: number) {
-  lenis ? lenis.scrollTo(y, { immediate: true, force: true }) : window.scrollTo({ top: y, behavior: 'instant' });
+  if (lenis) {
+    // Lenis caches the page height; re-measure so a jump past freshly added pin spacing isn't clamped short
+    lenis.resize();
+    lenis.scrollTo(y, { immediate: true, force: true });
+  } else window.scrollTo({ top: y, behavior: 'instant' });
 }
 (window as unknown as { __scrollToY: typeof scrollToY }).__scrollToY = scrollToY;
 
@@ -368,8 +373,27 @@ magnetic();
 parallax();
 hero();
 pauseOffscreen();
+/** Arriving on a URL with #section: land on it once pins and fonts have settled the layout. */
+function jumpToHash() {
+  const id = decodeURIComponent(location.hash.slice(1));
+  const el = id && document.getElementById(id);
+  if (!el) return;
+  const header = document.querySelector<HTMLElement>('[data-header]')?.offsetHeight ?? 0;
+  scrollToY(Math.max(0, el.getBoundingClientRect().top + window.scrollY - header - 16));
+}
+
+// Keep landing on #section through the layout refreshes of the first seconds,
+// until the visitor scrolls on their own.
+let holdHash = !!location.hash;
+['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach((ev) =>
+  window.addEventListener(ev, () => (holdHash = false), { once: true, passive: true }),
+);
+setTimeout(() => (holdHash = false), 4000);
+ScrollTrigger.addEventListener('refresh', () => holdHash && jumpToHash());
+
 document.fonts.ready.then(() => {
   splitHeadings();
   ScrollTrigger.refresh();
+  if (holdHash) jumpToHash();
 });
 window.addEventListener('load', () => ScrollTrigger.refresh());

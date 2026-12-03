@@ -1,6 +1,6 @@
 {
   "meta": {
-    "siteName": "Loaloah Industries",
+    "siteName": "Al-Lulua Industry",
     "description": "A Saudi manufacturer of brass basin and shower mixers. Tested quality, supplied from inside the Kingdom through your regional distributor.",
     "ogLocale": "en_US"
   },
@@ -36,37 +36,37 @@
     "finishes": {
       "chrome": "Chrome",
       "matte-black": "Matte black",
-      "gold": "Gold"
-    },
-    "status": {
-      "inProgress": "In progress",
-      "planned": "Planned",
-      "certified": "Certified",
-      "soon": "Coming soon"
+      "gold": "Gold",
+      "rose-gold": "Rose gold"
     },
     "code": "Code",
     "category": "Category",
     "viewProduct": "View product",
-    "photoPending": "Photography pending",
     "whatsappMessage": "Hello, I'd like to ask about Loaloah products.",
     "whatsappAria": "Message us on WhatsApp",
     "madeIn": "Made in Saudi Arabia",
     "madeInSub": "صُنع في السعودية",
-    "builtOnTrust": "Built on Trust.",
-    "builtOnTrustSub": "A Foundation of Quality & Reliability",
-    "availability": "Availability"
+    "company": "by Al-Lulua Industry Factory",
+    "certs": {
+      "view": "View certificate",
+      "close": "Close",
+      "kinds": {
+        "certificate": "Certificate",
+        "license": "License"
+      }
+    }
   },
   "home": {
-    "title": "Loaloah Industries | Saudi made, to world-class standards",
+    "title": "Al-Lulua Industry | Saudi-made, world-class quality",
     "hero": {
       "eyebrow": "Saudi mixer manufacturer",
       "titleLines": [
-        "Saudi made.",
-        "World-class standards."
+        "Saudi-made,",
+        "world-class quality"
       ],
       "lead": "Brass basin and shower mixers, cast, polished, plated and tested in our factory in the Kingdom, and delivered through your regional distributor.",
       "ctaPrimary": "View products",
-      "ctaSecondary": "Request a quote",
+      "ctaSecondary": "Request a quote for contractors",
       "facts": [
         {
           "k": "250,000",
@@ -80,13 +80,14 @@
           "k": "G ½″",
           "v": "standard connection"
         }
-      ]
+      ],
+      "byline": "by Al-Lulua Industry Factory"
     },
     "marquee": [
-      "Built on Trust",
-      "صناعة سعودية.. بمعايير عالمية",
-      "Manufacturing experience since 1996",
-      "Tested quality"
+      "Saudi-made, world-class quality",
+      "Al-Lulua Industry",
+      "Tested quality",
+      "صناعة سعودية ذات جودة عالمية"
     ],
     "values": {
       "kicker": "Why Loaloah",
@@ -109,7 +110,7 @@
     "featured": {
       "kicker": "Current range",
       "title": "Nine models across two ranges",
-      "body": "Basin and bath mixers in chrome, with gold and matte black coming soon.",
+      "body": "Basin and bath mixers in chrome.",
       "cta": "All products"
     },
     "process": {
@@ -117,7 +118,7 @@
       "title": "From casting the brass to the leak test, under one roof",
       "steps": [
         {
-          "t": "Casting",
+          "t": "Materials",
           "d": "Brass alloy with 58–62% copper is cast into the body moulds."
         },
         {
@@ -125,12 +126,8 @@
           "d": "Threads and cartridge seats are machined so the mixer seals without leaks."
         },
         {
-          "t": "Polishing",
-          "d": "Polished in stages until the surface is ready for plating."
-        },
-        {
-          "t": "Plating",
-          "d": "Chrome on every model, with gold and matte black coming soon."
+          "t": "Finishing & plating",
+          "d": "Polished in stages, then chrome-plated."
         },
         {
           "t": "Assembly",
@@ -138,7 +135,11 @@
         },
         {
           "t": "Testing",
-          "d": "Pressure and leak testing on the line before packing."
+          "d": "Pressure and leak testing on the production line."
+        },
+        {
+          "t": "Packaging",
+          "d": "Each mixer is boxed with its installation leaflet."
         }
       ]
     },
@@ -154,25 +155,19 @@
       {
         "value": 2,
         "label": "ranges: basin, and bath & shower"
-      },
-      {
-        "value": 1996,
-        "label": "manufacturing experience since",
-        "plain": true
       }
     ],
     "about": {
       "kicker": "About",
-      "title": "A Saudi factory founded in 2023, with manufacturing experience since 1996",
+      "title": "A Saudi factory, founded in 2023",
       "body": "We make tested, modern brass mixers in the Kingdom at a fair price, and deliver them through traders, plumbers and contractors we serve up close.",
-      "cta": "About us",
-      "photo": "Production line"
+      "cta": "About us"
     },
     "standards": {
-      "kicker": "Certification & compliance",
+      "kicker": "Certificates & licenses",
       "title": "We only say what we can prove",
-      "body": "Every certificate is published here when it is issued. This is where each one stands today.",
-      "cta": "Quality details"
+      "body": "The factory's certificates of conformity and official licenses.",
+      "cta": "All certificates"
     },
     "distributor": {
       "kicker": "For distributors",
@@ -191,13 +186,13 @@
   },
   "about": {
     "title": "About",
-    "description": "Loaloah Industries is a Saudi mixer manufacturer founded in 2023, with manufacturing experience since 1996. Our vision, mission and values.",
+    "description": "Al-Lulua Industry is a Saudi mixer manufacturer founded in 2023. Who we are, our vision, our factory and certificates.",
     "kicker": "About",
     "heading": "Loaloah is a Saudi mixer manufacturer",
     "lead": "We focus on one thing: brass basin and shower mixers, made and tested inside the Kingdom.",
     "storyTitle": "Our story",
     "story": [
-      "Loaloah Industries was founded in 2023 to make in the Kingdom what traders and contractors used to import, building on manufacturing experience that goes back to 1996.",
+      "Al-Lulua Industry was founded in 2023 to make in the Kingdom what traders and contractors used to import.",
       "Traders today choose between a global brand at a high price, or a cheap import that may come back with scaling and plating complaints. We offer a third option: tested quality, supply from inside the Kingdom, and a price below the global brands."
     ],
     "visionTitle": "Vision",
@@ -252,16 +247,18 @@
     ],
     "chainProjects": "For projects: direct sales from the factory to contractors and developers.",
     "factoryTitle": "The factory",
-    "factoryBody": "We cast, polish, plate and test in our own factory in the Kingdom. Photos of the factory and production lines will be published here soon.",
+    "factoryBody": "We cast, polish, plate and test in our own factory in the Kingdom, from the brass alloy to the leak test.",
     "saudiTitle": "Made in Saudi Arabia",
-    "saudiBody": "We use the Saudi Made programme logo only on products that meet its criteria, once membership is approved."
+    "saudiBody": "We use the Saudi Made programme logo only on products that meet its criteria, once membership is approved.",
+    "foundedLabel": "Founded",
+    "certsTitle": "Certificates & licenses"
   },
   "products": {
     "title": "Products",
-    "description": "Brass basin, bath and shower mixers, and spare parts. Saudi made, to world-class standards.",
+    "description": "Brass basin, bath and shower mixers. Saudi-made, world-class quality.",
     "kicker": "Products",
     "heading": "Mixers made and tested in the Kingdom",
-    "lead": "Nine models across two ranges, with new products and finishes coming soon.",
+    "lead": "Nine models across two ranges, in chrome.",
     "filterLabel": "Filter by category",
     "countOne": "product",
     "countMany": "products",
@@ -270,13 +267,12 @@
     "datasheet": "Datasheet",
     "datasheetAr": "Arabic",
     "datasheetEn": "English",
-    "quote": "Request a quote",
+    "quote": "Request a quote for this product",
     "whatsapp": "Ask on WhatsApp",
     "related": "More from this category",
     "back": "All products",
-    "certTitle": "Compliance",
-    "certBody": "The water-efficiency label and certificate of conformity for this model are in progress, and will be published here when issued.",
-    "notify": "Notify me when available"
+    "coloredTitle": "Coloured finishes",
+    "coloredLead": "Models in matte black, gold and rose gold."
   },
   "quality": {
     "title": "Quality & Certification",
@@ -321,7 +317,7 @@
       },
       {
         "t": "Finishes",
-        "d": "Chrome on every model, with gold and matte black coming soon."
+        "d": "Chrome on every model."
       }
     ],
     "warrantyTitle": "Warranty & service",
@@ -331,37 +327,10 @@
       "Original spare parts at every regional distributor.",
       "First reply within one working hour, resolution within one working day."
     ],
-    "certsTitle": "Certification & compliance",
-    "certsBody": "Every certificate is published here when issued. We don't use any body's mark before it is approved.",
+    "certsTitle": "Certificates & licenses",
+    "certsBody": "The factory's certificates of conformity and official licenses.",
     "testsNote": "Every mixer also goes through pressure and leak testing on the production line before packing."
   },
-  "certs": [
-    {
-      "name": "SASO · Water-efficiency regulation",
-      "d": "ISO/IEC 17025 lab report to SASO 2655, and an efficiency label per model.",
-      "status": "inProgress"
-    },
-    {
-      "name": "SABER platform",
-      "d": "Facility and product registration, with a certificate of conformity per model.",
-      "status": "inProgress"
-    },
-    {
-      "name": "ISO 9001",
-      "d": "Quality management system at the factory.",
-      "status": "inProgress"
-    },
-    {
-      "name": "Saudi Made",
-      "d": "Membership of the Saudi Export Development Authority programme.",
-      "status": "inProgress"
-    },
-    {
-      "name": "G-Mark · GSO",
-      "d": "Water-efficiency mark for export to the Gulf.",
-      "status": "planned"
-    }
-  ],
   "downloads": {
     "title": "Downloads",
     "description": "The Loaloah catalogue, datasheets and installation guides.",
@@ -404,13 +373,12 @@
     ],
     "datasheetsTitle": "Datasheets",
     "download": "Download",
-    "request": "Request file",
     "langAr": "عربي",
     "langEn": "English"
   },
   "contact": {
     "title": "Contact",
-    "description": "Contact Loaloah Industries: quotes, distributors and projects.",
+    "description": "Contact Al-Lulua Industry: quotes, distributors and projects.",
     "kicker": "Contact",
     "heading": "First reply within one working hour",
     "lead": "Tell us what you need, or message us directly on WhatsApp.",
@@ -419,11 +387,11 @@
       "company": "Company or shop",
       "phone": "Mobile",
       "email": "Email",
-      "type": "Inquiry type",
+      "type": "I am a…",
       "types": {
         "distributor": "Distributor",
         "project": "Project",
-        "retail": "Retail shop",
+        "retail": "Sanitary-ware shop",
         "plumber": "Plumber",
         "other": "Other"
       },
@@ -438,7 +406,8 @@
       "error": "Couldn't send. Please try again or message us on WhatsApp.",
       "optional": "optional",
       "required": "This field is required",
-      "invalidPhone": "Enter a valid mobile number"
+      "invalidPhone": "Enter a valid mobile number",
+      "product": "Product"
     },
     "details": {
       "phone": "Phone",
@@ -458,12 +427,25 @@
     "pages": "Pages",
     "products": "Products",
     "contact": "Contact",
-    "rights": "Loaloah Industries. All rights reserved.",
+    "rights": "Al-Lulua Industry. All rights reserved.",
     "follow": "Follow"
   },
   "notFound": {
     "title": "Page not found",
     "body": "The page may have moved or its link changed.",
     "cta": "Back to home"
+  },
+  "catalog": {
+    "title": "Product catalogue",
+    "description": "The Al-Lulua Industry product catalogue.",
+    "kicker": "Catalogue",
+    "heading": "Product catalogue",
+    "lead": "Every Loaloah model and its specifications in one file.",
+    "open": "Open the catalogue",
+    "download": "Download PDF",
+    "fallbackTitle": "Request a copy of the catalogue",
+    "fallbackBody": "Leave your details or message us on WhatsApp, and we'll send you the catalogue.",
+    "fallbackCta": "Request the catalogue",
+    "viewer": "Product catalogue (PDF)"
   }
 }

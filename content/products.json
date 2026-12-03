@@ -2,12 +2,14 @@
   "categories": [
     "basin",
     "shower",
+    "kitchen",
     "accessories"
   ],
   "finishes": [
     "chrome",
     "matte-black",
-    "gold"
+    "gold",
+    "rose-gold"
   ],
   "defaults": {
     "mixerSpecs": [
@@ -50,16 +52,6 @@
       },
       {
         "label": {
-          "ar": "ترشيد المياه",
-          "en": "Water efficiency"
-        },
-        "value": {
-          "ar": "بطاقة ترشيد SASO لكل طراز (قيد الإصدار)",
-          "en": "SASO water-efficiency label per model (in progress)"
-        }
-      },
-      {
-        "label": {
           "ar": "الضمان",
           "en": "Warranty"
         },
@@ -75,7 +67,7 @@
       "slug": "b01-35",
       "code": "B01-35",
       "category": "basin",
-      "status": "available",
+      "published": true,
       "featured": true,
       "name": {
         "ar": "خلاط مغسلة بذراع مسطّح",
@@ -112,7 +104,7 @@
       "slug": "b02-35",
       "code": "B02-35",
       "category": "basin",
-      "status": "available",
+      "published": true,
       "featured": true,
       "name": {
         "ar": "خلاط مغسلة بمصبّ منحني",
@@ -149,7 +141,7 @@
       "slug": "b03-35",
       "code": "B03-35",
       "category": "basin",
-      "status": "available",
+      "published": true,
       "featured": true,
       "name": {
         "ar": "خلاط مغسلة بخطوط مربّعة",
@@ -186,7 +178,7 @@
       "slug": "b04-35",
       "code": "B04-35",
       "category": "basin",
-      "status": "available",
+      "published": true,
       "featured": true,
       "name": {
         "ar": "خلاط مغسلة بمصبّ ممتد",
@@ -223,7 +215,7 @@
       "slug": "b05-35",
       "code": "B05-35",
       "category": "basin",
-      "status": "available",
+      "published": true,
       "featured": true,
       "name": {
         "ar": "خلاط مغسلة عالٍ لأحواض الطاولة",
@@ -260,7 +252,7 @@
       "slug": "c01-35",
       "code": "C01-35",
       "category": "shower",
-      "status": "available",
+      "published": true,
       "featured": true,
       "name": {
         "ar": "خلاط حمّام بذراع مسطّح",
@@ -297,7 +289,7 @@
       "slug": "c03-40",
       "code": "C03-40",
       "category": "shower",
-      "status": "available",
+      "published": true,
       "featured": false,
       "name": {
         "ar": "خلاط حمّام بخطوط مربّعة",
@@ -334,7 +326,7 @@
       "slug": "c04-40",
       "code": "C04-40",
       "category": "shower",
-      "status": "available",
+      "published": true,
       "featured": false,
       "name": {
         "ar": "خلاط حمّام بجسم مستدير",
@@ -371,7 +363,7 @@
       "slug": "d01-40",
       "code": "D01-40",
       "category": "shower",
-      "status": "available",
+      "published": true,
       "featured": false,
       "name": {
         "ar": "خلاط دش جداري",
@@ -408,7 +400,7 @@
       "slug": "gold-basin-mixer",
       "code": null,
       "category": "basin",
-      "status": "soon",
+      "published": false,
       "featured": false,
       "name": {
         "ar": "خلاط مغسلة ذهبي",
@@ -445,7 +437,7 @@
       "slug": "matte-black-basin-mixer",
       "code": null,
       "category": "basin",
-      "status": "soon",
+      "published": false,
       "featured": false,
       "name": {
         "ar": "خلاط مغسلة أسود مطفي",
@@ -482,7 +474,7 @@
       "slug": "black-slim-basin-mixer",
       "code": null,
       "category": "basin",
-      "status": "soon",
+      "published": false,
       "featured": false,
       "name": {
         "ar": "خلاط مغسلة أسود بذراع رفيع",
@@ -519,7 +511,7 @@
       "slug": "gunmetal-angle-valve",
       "code": null,
       "category": "accessories",
-      "status": "soon",
+      "published": false,
       "featured": false,
       "name": {
         "ar": "محبس زاوية رمادي معدني",
@@ -543,7 +535,7 @@
       "slug": "shower-hose-silver",
       "code": null,
       "category": "accessories",
-      "status": "soon",
+      "published": false,
       "featured": false,
       "name": {
         "ar": "خرطوم دش فضي",
@@ -567,7 +559,7 @@
       "slug": "shower-hose-black",
       "code": null,
       "category": "accessories",
-      "status": "soon",
+      "published": false,
       "featured": false,
       "name": {
         "ar": "خرطوم دش أسود",

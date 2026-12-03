@@ -85,6 +85,11 @@ const action = site.form.provider === 'formspree' && site.form.action ? site.for
           </div>
 
           <div class="field">
+            <label class="form__label" for="f-product">{f.product} <span class="opt">({f.optional})</span></label>
+            <input id="f-product" name="product" type="text" autocomplete="off" />
+          </div>
+
+          <div class="field">
             <label class="form__label" for="f-message">{f.message} <span class="opt">({f.optional})</span></label>
             <textarea id="f-message" name="message" rows="5" placeholder={f.messagePlaceholder}></textarea>
           </div>
@@ -148,10 +153,12 @@ const action = site.form.provider === 'formspree' && site.form.action ? site.for
   const type = q.get('type');
   if (type) form.querySelector<HTMLInputElement>(`input[name="type"][value="${CSS.escape(type)}"]`)?.click();
   const msg = form.querySelector<HTMLTextAreaElement>('[name="message"]')!;
+  const productField = form.querySelector<HTMLInputElement>('[name="product"]')!;
   const product = q.get('product');
   const file = q.get('file');
-  if (product && names[product]) msg.value = `${names[product]}\n`;
-  else if (file) msg.value = `${file}\n`;
+  // "Request a quote for this product" links carry ?product=<slug>; fill in its name and code for the customer
+  if (product && names[product]) productField.value = names[product];
+  if (file) msg.value = `${file}\n`;
 
   const showErr = (input: HTMLInputElement) => {
     const field = input.closest('.field') ?? input.closest('.consent');

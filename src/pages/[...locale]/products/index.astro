@@ -4,14 +4,13 @@ import PageHero from '../../../components/PageHero.astro';
 import ProductCard from '../../../components/ProductCard.astro';
 import DistributorCTA from '../../../components/DistributorCTA.astro';
 import { t, localeParams, type Lang } from '../../../lib/i18n';
-import { products, categories } from '../../../lib/products';
+import { chromeRange, coloredRange, categories } from '../../../lib/products';
 
 export const getStaticPaths = localeParams;
 const { lang } = Astro.props as { lang: Lang };
 const d = t(lang);
 const pd = d.products;
-const count = (c?: string) => (c ? products.filter((p) => p.category === c).length : products.length);
-const soonCount = products.filter((p) => p.status === 'soon').length;
+const count = (c?: string) => (c ? chromeRange.filter((p) => p.category === c).length : chromeRange.length);
 ---
 <Base lang={lang} title={`${pd.title} | ${d.meta.siteName}`} description={pd.description} path="products">
   <PageHero kicker={pd.kicker} title={pd.heading} lead={pd.lead} />
@@ -28,14 +27,9 @@ const soonCount = products.filter((p) => p.status === 'soon').length;
               {d.common.categories[c]}<span class="mono">{count(c)}</span>
             </button>
           ))}
-          {soonCount > 0 && (
-            <button type="button" class="filter filter--soon" data-filter="soon" aria-pressed="false">
-              {d.common.status.soon}<span class="mono">{soonCount}</span>
-            </button>
-          )}
         </div>
         <p class="catalog__count" aria-live="polite" data-count-label data-one={pd.countOne} data-many={pd.countMany}>
-          <span class="mono" data-count-n>{products.length}</span> {pd.countMany}
+          <span class="mono" data-count-n>{chromeRange.length}</span> {pd.countMany}
         </p>
       </div>
     </div>
@@ -43,12 +37,26 @@ const soonCount = products.filter((p) => p.status === 'soon').length;
     <div class="wrap">
       <h2 class="visually-hidden">{pd.title}</h2>
       <ul role="list" class="catalog__grid" data-grid>
-        {products.map((p, i) => (
-          <li data-item data-category={p.category} data-status={p.status}><ProductCard product={p} lang={lang} priority={i < 4} /></li>
+        {chromeRange.map((p, i) => (
+          <li data-item data-category={p.category}><ProductCard product={p} lang={lang} priority={i < 4} /></li>
         ))}
       </ul>
     </div>
   </section>
+
+  {coloredRange.length > 0 && (
+    <section class="section colored" id="colored">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 class="h-2" data-split>{pd.coloredTitle}</h2>
+          <p class="lead" data-reveal>{pd.coloredLead}</p>
+        </div>
+        <ul role="list" class="catalog__grid" data-reveal-group>
+          {coloredRange.map((p) => <li data-reveal><ProductCard product={p} lang={lang} /></li>)}
+        </ul>
+      </div>
+    </section>
+  )}
 
   <DistributorCTA lang={lang} />
 </Base>
@@ -84,7 +92,7 @@ const soonCount = products.filter((p) => p.status === 'soon').length;
     grid.style.minHeight = `${grid.offsetHeight}px`;
     let n = 0;
     items.forEach((el) => {
-      const show = cat === 'all' || el.dataset.category === cat || (cat === 'soon' && el.dataset.status === 'soon');
+      const show = cat === 'all' || el.dataset.category === cat;
       el.hidden = !show;
       if (show) n++;
     });
@@ -185,10 +193,6 @@ const soonCount = products.filter((p) => p.status === 'soon').length;
     color: #fff;
     box-shadow: none;
   }
-  .filter--soon[aria-pressed='false'] .mono {
-    background: var(--gold);
-    color: var(--ink);
-  }
   .filter[aria-pressed='true'] .mono {
     background: rgba(255, 255, 255, 0.18);
     color: #fff;
@@ -202,6 +206,9 @@ const soonCount = products.filter((p) => p.status === 'soon').length;
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr));
     gap: 20px;
+  }
+  .colored {
+    background: #fff;
   }
   .catalog__grid > [hidden] {
     display: none;

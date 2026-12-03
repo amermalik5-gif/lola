@@ -1,0 +1,110 @@
+{
+  "_note": "Each item stays hidden until published is true. Put files in public/certificates/ and set image (shown in the gallery) and/or file (PDF opened by 'View').",
+  "items": [
+    {
+      "id": "saudi-made",
+      "kind": "certificate",
+      "published": false,
+      "name": {
+        "ar": "صنع في السعودية",
+        "en": "Saudi Made"
+      },
+      "issuer": {
+        "ar": "هيئة تنمية الصادرات السعودية",
+        "en": "Saudi Export Development Authority"
+      },
+      "image": "",
+      "file": ""
+    },
+    {
+      "id": "iso",
+      "kind": "certificate",
+      "published": false,
+      "name": {
+        "ar": "شهادة ISO",
+        "en": "ISO certificate"
+      },
+      "issuer": {
+        "ar": "",
+        "en": ""
+      },
+      "image": "",
+      "file": ""
+    },
+    {
+      "id": "saso",
+      "kind": "certificate",
+      "published": false,
+      "name": {
+        "ar": "ساسو",
+        "en": "SASO"
+      },
+      "issuer": {
+        "ar": "الهيئة السعودية للمواصفات والمقاييس والجودة",
+        "en": "Saudi Standards, Metrology and Quality Organization"
+      },
+      "image": "",
+      "file": ""
+    },
+    {
+      "id": "gcc-export",
+      "kind": "certificate",
+      "published": false,
+      "name": {
+        "ar": "شهادة التصدير الخليجية",
+        "en": "GCC export certificate"
+      },
+      "issuer": {
+        "ar": "",
+        "en": ""
+      },
+      "image": "",
+      "file": ""
+    },
+    {
+      "id": "commercial-registration",
+      "kind": "license",
+      "published": false,
+      "name": {
+        "ar": "السجل التجاري",
+        "en": "Commercial registration"
+      },
+      "issuer": {
+        "ar": "وزارة التجارة",
+        "en": "Ministry of Commerce"
+      },
+      "image": "",
+      "file": ""
+    },
+    {
+      "id": "industrial-license",
+      "kind": "license",
+      "published": false,
+      "name": {
+        "ar": "الترخيص الصناعي",
+        "en": "Industrial license"
+      },
+      "issuer": {
+        "ar": "وزارة الصناعة والثروة المعدنية",
+        "en": "Ministry of Industry and Mineral Resources"
+      },
+      "image": "",
+      "file": ""
+    },
+    {
+      "id": "civil-defense",
+      "kind": "license",
+      "published": false,
+      "name": {
+        "ar": "ترخيص الدفاع المدني",
+        "en": "Civil defense license"
+      },
+      "issuer": {
+        "ar": "المديرية العامة للدفاع المدني",
+        "en": "General Directorate of Civil Defense"
+      },
+      "image": "",
+      "file": ""
+    }
+  ]
+}

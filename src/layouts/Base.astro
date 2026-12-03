@@ -33,8 +33,9 @@ const enHref = new URL(url('en', path), site.url).href;
 const org = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
-  name: 'Loaloah Industries',
-  alternateName: 'اللؤلؤة للصناعة',
+  name: 'Al-Lulua Industry',
+  alternateName: ['اللؤلؤة للصناعة', 'Loaloah'],
+  brand: { '@type': 'Brand', name: 'Loaloah' },
   url: site.url,
   logo: new URL('/brand/logo-primary.svg', site.url).href,
   foundingDate: String(site.founded),

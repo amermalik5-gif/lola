@@ -1,0 +1,175 @@
+---
+// Certificates & licenses. Renders nothing until at least one item in
+// content/certifications.json is published, so no empty or "pending" block shows.
+import Icon from './Icon.astro';
+import { certs } from '../lib/certs';
+import { t, type Lang } from '../lib/i18n';
+
+interface Props { lang: Lang; variant?: 'strip' | 'grid' }
+const { lang, variant = 'grid' } = Astro.props;
+const ui = t(lang).common.certs;
+---
+{certs.length > 0 && (
+  <ul role="list" class:list={['certg', `certg--${variant}`]} data-reveal-group>
+    {certs.map((c) => {
+      const href = c.file || c.image;
+      const isPdf = /\.pdf$/i.test(href);
+      return (
+        <li class="certg__item" data-reveal>
+          <a
+            class="certg__card"
+            href={href}
+            target={isPdf ? '_blank' : undefined}
+            rel={isPdf ? 'noopener' : undefined}
+            data-cert-lightbox={isPdf ? undefined : href}
+            aria-label={`${ui.view}: ${c.name[lang]}`}
+          >
+            <span class="certg__thumb">
+              {c.image ? <img src={c.image} alt="" loading="lazy" decoding="async" /> : <Icon name="file" />}
+            </span>
+            <span class="certg__meta">
+              <span class="certg__kind">{ui.kinds[c.kind]}</span>
+              <span class="certg__name">{c.name[lang]}</span>
+              {variant === 'grid' && c.issuer[lang] && <span class="certg__issuer">{c.issuer[lang]}</span>}
+              {variant === 'grid' && <span class="certg__view">{ui.view}<Icon name="arrow" /></span>}
+            </span>
+          </a>
+        </li>
+      );
+    })}
+  </ul>
+)}
+{certs.length > 0 && (
+  <dialog class="certg__dialog" data-cert-dialog aria-label={ui.view}>
+    <img alt="" data-cert-img />
+    <button type="button" class="certg__close" data-cert-close>{ui.close}</button>
+  </dialog>
+)}
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('[data-cert-dialog]');
+  if (dialog) {
+    const img = dialog.querySelector<HTMLImageElement>('[data-cert-img]')!;
+    document.querySelectorAll<HTMLAnchorElement>('[data-cert-lightbox]').forEach((a) =>
+      a.addEventListener('click', (e) => {
+        e.preventDefault();
+        img.src = a.dataset.certLightbox!;
+        img.alt = a.querySelector('.certg__name')?.textContent ?? '';
+        dialog.showModal();
+      }),
+    );
+    dialog.querySelector('[data-cert-close]')!.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', (e) => e.target === dialog && dialog.close());
+  }
+</script>
+
+<style>
+  .certg {
+    display: grid;
+    gap: 16px;
+  }
+  .certg--grid {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+  }
+  .certg--strip {
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(200px, 1fr);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .certg__card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    border-radius: var(--r);
+    background: #fff;
+    box-shadow: inset 0 0 0 1px var(--line);
+    text-decoration: none;
+    overflow: hidden;
+    transition: box-shadow 0.4s var(--ease-out), transform 0.5s var(--ease-out);
+  }
+  .certg__card:hover {
+    transform: translateY(-4px);
+    box-shadow: inset 0 0 0 1px var(--azure), 0 20px 40px -24px rgba(2, 84, 151, 0.4);
+  }
+  .certg__thumb {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 4 / 3;
+    background: var(--mist);
+    color: var(--atlantic);
+  }
+  .certg--strip .certg__thumb {
+    aspect-ratio: 16 / 9;
+  }
+  .certg__thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 12px;
+  }
+  .certg__thumb :global(svg) {
+    width: 40px;
+    height: 40px;
+  }
+  .certg__meta {
+    display: grid;
+    gap: 4px;
+    padding: 16px 18px 18px;
+  }
+  .certg__kind {
+    font-size: var(--fs-micro);
+    color: var(--azure);
+    font-weight: 600;
+  }
+  .certg__name {
+    font-weight: 700;
+  }
+  .certg__issuer {
+    font-size: 0.9rem;
+    color: var(--text-2);
+  }
+  .certg__view {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-block-start: 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--atlantic);
+  }
+  .certg__view :global(svg) {
+    width: 16px;
+    height: 16px;
+  }
+  :global([dir='rtl']) .certg__view :global(svg) {
+    transform: scaleX(-1);
+  }
+  .certg__dialog {
+    max-width: min(920px, 94vw);
+    max-height: 92vh;
+    padding: 0;
+    border: 0;
+    border-radius: var(--r);
+    background: #fff;
+  }
+  .certg__dialog::backdrop {
+    background: rgba(11, 23, 71, 0.7);
+  }
+  .certg__dialog img {
+    display: block;
+    max-width: 100%;
+    max-height: calc(92vh - 64px);
+    margin-inline: auto;
+  }
+  .certg__close {
+    display: block;
+    width: 100%;
+    height: 56px;
+    border: 0;
+    border-block-start: 1px solid var(--line);
+    background: #fff;
+    font-weight: 600;
+    cursor: pointer;
+  }
+</style>

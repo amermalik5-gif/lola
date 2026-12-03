@@ -4,12 +4,13 @@ import PetalLines from './PetalLines.astro';
 import site from '../../content/site.json';
 import { t, url, other, pick, type Lang } from '../lib/i18n';
 import { categories } from '../lib/products';
+import { downloadsFor } from '../lib/downloads';
 
 interface Props { lang: Lang; path: string }
 const { lang, path } = Astro.props;
 const d = t(lang);
 const year = new Date().getFullYear();
-const pages = ['about', 'products', 'quality', 'downloads', 'contact'] as const;
+const pages = ['about', 'products', 'quality', ...(downloadsFor(lang).any ? ['downloads'] : []), 'contact'] as ('about' | 'products' | 'quality' | 'downloads' | 'contact')[];
 ---
 <footer class="site-footer on-dark">
   <PetalLines class="site-footer__petals" />
@@ -18,7 +19,7 @@ const pages = ['about', 'products', 'quality', 'downloads', 'contact'] as const;
       <div class="site-footer__brand">
         <Logo variant="white" class="site-footer__logo" />
         <p class="site-footer__slogan">{d.home.hero.titleLines.join(' ')}</p>
-        <p class="site-footer__trust" lang="en"><strong>{d.common.builtOnTrust}</strong> {d.common.builtOnTrustSub}</p>
+        <p class="site-footer__trust">{d.meta.siteName}</p>
       </div>
 
       <nav class="site-footer__col" aria-label={d.footer.pages}>

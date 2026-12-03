@@ -25,7 +25,6 @@ const name = pick(p.name, lang)!;
         width="1000"
         height="1100"
       />
-      {p.status === 'soon' && <span class="pcard__soon">{d.common.status.soon}</span>}
       <span class="pcard__cat">{d.common.categoriesShort[p.category as keyof typeof d.common.categoriesShort]}</span>
     </div>
     <div class="pcard__body">
@@ -86,17 +85,6 @@ const name = pick(p.name, lang)!;
     font-size: var(--fs-micro);
     font-weight: 600;
     color: var(--atlantic);
-  }
-  .pcard__soon {
-    position: absolute;
-    inset-block-start: 14px;
-    inset-inline-end: 14px;
-    padding: 5px 11px;
-    border-radius: 999px;
-    background: var(--gold);
-    color: var(--ink);
-    font-size: var(--fs-micro);
-    font-weight: 700;
   }
   .pcard__body {
     display: grid;

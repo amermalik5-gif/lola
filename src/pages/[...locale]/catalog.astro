@@ -1,0 +1,84 @@
+---
+// /catalog and /en/catalog: reachable by direct link, deliberately not in the navigation.
+// The catalogue lives in one place, content/site.json → catalog.file. Swap the PDF
+// (or point the setting at a new one) and this URL keeps working unchanged.
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Icon from '../../components/Icon.astro';
+import site from '../../../content/site.json';
+import { t, url, localeParams, type Lang } from '../../lib/i18n';
+
+export const getStaticPaths = localeParams;
+const { lang } = Astro.props as { lang: Lang };
+const d = t(lang);
+const c = d.catalog;
+const file = site.catalog.file;
+const wa = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(c.fallbackTitle)}`;
+---
+<Base lang={lang} title={`${c.title} | ${d.meta.siteName}`} description={c.description} path="catalog">
+  <PageHero kicker={c.kicker} title={c.heading} lead={c.lead} compact>
+    {file && (
+      <div class="cat__actions" data-reveal>
+        <a class="btn btn--light" href={file} target="_blank" rel="noopener">{c.open}<Icon name="arrow" class="arrow" /></a>
+        <a class="btn btn--ghost" href={file} download><Icon name="download" class="arrow" />{c.download}</a>
+      </div>
+    )}
+  </PageHero>
+
+  <section class="section cat">
+    <div class="wrap">
+      {file ? (
+        <div class="cat__frame" data-catalog>
+          <iframe src={`${file}#view=FitH`} title={c.viewer} loading="lazy"></iframe>
+        </div>
+      ) : (
+        <div class="cat__request">
+          <h2 class="h-2">{c.fallbackTitle}</h2>
+          <p class="lead">{c.fallbackBody}</p>
+          <div class="cat__actions">
+            <a class="btn" href={`${url(lang, 'contact')}?type=other&file=${encodeURIComponent(c.title)}`}>{c.fallbackCta}<Icon name="arrow" class="arrow" /></a>
+            <a class="btn btn--ghost" href={wa} target="_blank" rel="noopener"><Icon name="whatsapp" class="arrow" />{d.contact.details.whatsapp}</a>
+          </div>
+        </div>
+      )}
+    </div>
+  </section>
+</Base>
+
+<style>
+  .cat__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .cat {
+    padding-block-start: clamp(32px, 5vw, 64px);
+  }
+  .cat__frame {
+    height: min(90svh, 1100px);
+    border-radius: var(--r-lg);
+    overflow: hidden;
+    background: var(--mist);
+    box-shadow: inset 0 0 0 1px var(--line);
+  }
+  .cat__frame iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+  .cat__request {
+    display: grid;
+    gap: 20px;
+    justify-items: start;
+    max-width: 44rem;
+  }
+  .cat__request .cat__actions {
+    margin-block-start: 8px;
+  }
+  @media (max-width: 720px) {
+    /* phones open the PDF in their own viewer via the buttons above */
+    .cat__frame {
+      height: 70svh;
+    }
+  }
+</style>

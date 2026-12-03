@@ -1,10 +1,11 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
-import CertList from '../../components/CertList.astro';
+import CertGallery from '../../components/CertGallery.astro';
+import { certs } from '../../lib/certs';
 import ProductDrawing from '../../components/ProductDrawing.astro';
 import Icon from '../../components/Icon.astro';
-import { t, url, localeParams, type Lang } from '../../lib/i18n';
+import { t, localeParams, type Lang } from '../../lib/i18n';
 
 export const getStaticPaths = localeParams;
 const { lang } = Astro.props as { lang: Lang };
@@ -14,7 +15,7 @@ const q = d.quality;
 <Base lang={lang} title={`${q.title} | ${d.meta.siteName}`} description={q.description} path="quality">
   <PageHero kicker={q.kicker} title={q.heading} lead={q.lead} />
 
-  <section class="section tests">
+  <section class="section tests" id="tests">
     <div class="wrap">
       <div class="section-head">
         <h2 class="h-2" data-split>{q.testsTitle}</h2>
@@ -35,7 +36,7 @@ const q = d.quality;
     </div>
   </section>
 
-  <section class="section section--mist materials">
+  <section class="section section--mist materials" id="materials">
     <div class="window-light"></div>
     <div class="wrap materials__grid">
       <div class="materials__art">
@@ -57,7 +58,7 @@ const q = d.quality;
     </div>
   </section>
 
-  <section class="section warranty">
+  <section class="section warranty" id="warranty">
     <div class="wrap warranty__grid">
       <h2 class="h-2" data-split>{q.warrantyTitle}</h2>
       <ul role="list" class="checks" data-reveal-group>
@@ -68,16 +69,17 @@ const q = d.quality;
     </div>
   </section>
 
-  <section class="section section--mist" id="certificates">
-    <div class="wrap certs-grid">
-      <div class="section-head">
-        <h2 class="h-2" data-split>{q.certsTitle}</h2>
-        <p class="lead" data-reveal>{q.certsBody}</p>
-        <a class="link-arrow" href={url(lang, 'downloads')} data-reveal>{d.nav.downloads}<Icon name="arrow" /></a>
+  {certs.length > 0 && (
+    <section class="section section--mist" id="certificates">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 class="h-2" data-split>{q.certsTitle}</h2>
+          <p class="lead" data-reveal>{q.certsBody}</p>
+        </div>
+        <CertGallery lang={lang} />
       </div>
-      <CertList lang={lang} />
-    </div>
-  </section>
+    </section>
+  )}
 </Base>
 
 <style>
@@ -163,15 +165,11 @@ const q = d.quality;
     color: var(--text-2);
   }
 
-  .warranty__grid,
-  .certs-grid {
+  .warranty__grid {
     display: grid;
     grid-template-columns: 1fr 1.4fr;
     gap: clamp(32px, 6vw, 96px);
     align-items: start;
-  }
-  .certs-grid .section-head {
-    justify-items: start;
   }
   .checks {
     display: grid;
@@ -203,8 +201,7 @@ const q = d.quality;
 
   @media (max-width: 860px) {
     .materials__grid,
-    .warranty__grid,
-    .certs-grid {
+    .warranty__grid {
       grid-template-columns: 1fr;
     }
   }

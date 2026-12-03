@@ -8,7 +8,7 @@ const { lang } = Astro.props;
 const d = t(lang).home.distributor;
 const wa = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(t(lang).common.whatsappMessage)}`;
 ---
-<section class="dist">
+<section class="dist" id="distributors">
   <div class="wrap">
     <div class="dist__card on-dark">
       <PetalLines class="dist__petals" filled={1} />

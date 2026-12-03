@@ -11,11 +11,26 @@
   "mapUrl": "https://maps.google.com/?q=Saudi+Arabia",
   "mapEmbed": "https://www.google.com/maps?q=Saudi+Arabia&output=embed",
   "social": [
-    { "name": "Snapchat", "url": "https://www.snapchat.com/add/loaloah" },
-    { "name": "YouTube", "url": "https://www.youtube.com/@loaloah" },
-    { "name": "TikTok", "url": "https://www.tiktok.com/@loaloah" },
-    { "name": "Instagram", "url": "https://www.instagram.com/loaloah" },
-    { "name": "LinkedIn", "url": "https://www.linkedin.com/company/loaloah" }
+    {
+      "name": "Snapchat",
+      "url": "https://www.snapchat.com/add/loaloah"
+    },
+    {
+      "name": "YouTube",
+      "url": "https://www.youtube.com/@loaloah"
+    },
+    {
+      "name": "TikTok",
+      "url": "https://www.tiktok.com/@loaloah"
+    },
+    {
+      "name": "Instagram",
+      "url": "https://www.instagram.com/loaloah"
+    },
+    {
+      "name": "LinkedIn",
+      "url": "https://www.linkedin.com/company/loaloah"
+    }
   ],
   "form": {
     "provider": "formspree",
@@ -23,5 +38,11 @@
     "name": "inquiry"
   },
   "founded": 2023,
-  "experienceSince": 1996
+  "catalog": {
+    "file": "",
+    "_note": "Path of the catalogue PDF under public/, e.g. /files/loaloah-catalogue.pdf. Swap the file to update; the /catalog URL never changes."
+  },
+  "features": {
+    "factorySteps": false
+  }
 }

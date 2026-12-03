@@ -4,12 +4,12 @@ import Icon from '../../components/Icon.astro';
 import PetalLines from '../../components/PetalLines.astro';
 import Marquee from '../../components/Marquee.astro';
 import ProductCard from '../../components/ProductCard.astro';
-import CertList from '../../components/CertList.astro';
-import PhotoSlot from '../../components/PhotoSlot.astro';
+import CertGallery from '../../components/CertGallery.astro';
 import DistributorCTA from '../../components/DistributorCTA.astro';
 import { t, url, localeParams, type Lang } from '../../lib/i18n';
-import { featured } from '../../lib/products';
-import productData from '../../../content/products.json';
+import { featured, products } from '../../lib/products';
+import { certs } from '../../lib/certs';
+import site from '../../../content/site.json';
 
 export const getStaticPaths = localeParams;
 const { lang } = Astro.props as { lang: Lang };
@@ -26,10 +26,11 @@ const h = d.home;
         <h1 class="hero__title">
           {h.hero.titleLines.map((l, i) => <span class:list={['hero__line', { accent: i === 1 }]}>{l}</span>)}
         </h1>
+        <p class="hero__by" data-hero-fade>{h.hero.byline}</p>
         <p class="lead hero__lead" data-hero-fade>{h.hero.lead}</p>
         <div class="hero__ctas" data-hero-fade>
           <a class="btn btn--light" href={url(lang, 'products')} data-magnetic>{h.hero.ctaPrimary}<Icon name="arrow" class="arrow" /></a>
-          <a class="btn btn--ghost" href={url(lang, 'contact')}>{h.hero.ctaSecondary}</a>
+          <a class="btn btn--ghost" href={`${url(lang, 'contact')}?type=project`}>{h.hero.ctaSecondary}</a>
         </div>
         <dl class="hero__facts" data-hero-fade>
           {h.hero.facts.map((f) => (
@@ -51,7 +52,7 @@ const h = d.home;
   <Marquee items={h.marquee} />
 
   <!-- ============ VALUES ============ -->
-  <section class="section values">
+  <section class="section values" id="why">
     <div class="window-light"></div>
     <div class="wrap">
       <div class="section-head">
@@ -71,7 +72,7 @@ const h = d.home;
   </section>
 
   <!-- ============ FEATURED ============ -->
-  <section class="featured section--mist" data-hscroll>
+  <section class="featured section--mist" id="products" data-hscroll>
     <div class="featured__inner">
       <div class="wrap featured__head">
         <div class="section-head">
@@ -86,7 +87,7 @@ const h = d.home;
           {featured.map((p) => <li><ProductCard product={p} lang={lang} /></li>)}
           <li class="featured__more">
             <a href={url(lang, 'products')}>
-              <span class="mono">{productData.items.length}</span>
+              <span class="mono">{products.length}</span>
               <span>{h.featured.cta}</span>
               <Icon name="arrow" />
             </a>
@@ -96,8 +97,9 @@ const h = d.home;
     </div>
   </section>
 
-  <!-- ============ PROCESS ============ -->
-  <section class="process on-dark" data-process>
+  <!-- ============ PROCESS (feature flag: content/site.json → features.factorySteps) ============ -->
+  {site.features.factorySteps && (
+  <section class="process on-dark" id="factory" data-process>
     <div class="wrap process__grid">
       <div class="process__aside">
         <p class="kicker">{h.process.kicker}</p>
@@ -124,6 +126,7 @@ const h = d.home;
       </div>
     </div>
   </section>
+  )}
 
   <!-- ============ STATS ============ -->
   <section class="stats">
@@ -140,9 +143,11 @@ const h = d.home;
   </section>
 
   <!-- ============ ABOUT ============ -->
-  <section class="section about">
+  <section class="section about" id="about">
     <div class="wrap about__grid">
-      <PhotoSlot class="about__photo" caption={h.about.photo} status={d.common.photoPending} ratio="5 / 4" />
+      <figure class="about__photo">
+        <img src="/products/c03-40.webp" alt={products.find((p) => p.slug === 'c03-40')?.name[lang] ?? ''} width="1000" height="1100" loading="lazy" decoding="async" />
+      </figure>
       <div class="about__copy">
         <p class="kicker" data-reveal>{h.about.kicker}</p>
         <h2 class="h-2" data-split>{h.about.title}</h2>
@@ -152,19 +157,20 @@ const h = d.home;
     </div>
   </section>
 
-  <!-- ============ STANDARDS ============ -->
-  <section class="section section--mist standards">
-    <div class="window-light"></div>
-    <div class="wrap standards__grid">
-      <div class="section-head standards__head">
-        <p class="kicker" data-reveal>{h.standards.kicker}</p>
-        <h2 class="h-2" data-split>{h.standards.title}</h2>
-        <p class="lead" data-reveal>{h.standards.body}</p>
-        <a class="link-arrow" href={url(lang, 'quality')} data-reveal>{h.standards.cta}<Icon name="arrow" /></a>
+  <!-- ============ CERTIFICATES (shows once any item in content/certifications.json is published) ============ -->
+  {certs.length > 0 && (
+    <section class="section section--mist standards" id="certificates">
+      <div class="window-light"></div>
+      <div class="wrap">
+        <div class="section-head standards__head">
+          <p class="kicker" data-reveal>{h.standards.kicker}</p>
+          <h2 class="h-2" data-split>{h.standards.title}</h2>
+          <a class="link-arrow" href={`${url(lang, 'about')}#certificates`} data-reveal>{h.standards.cta}<Icon name="arrow" /></a>
+        </div>
+        <CertGallery lang={lang} variant="strip" />
       </div>
-      <CertList lang={lang} />
-    </div>
-  </section>
+    </section>
+  )}
 
   <DistributorCTA lang={lang} />
 </Base>
@@ -207,7 +213,7 @@ const h = d.home;
     z-index: 2;
   }
   .hero__title {
-    font-size: var(--fs-hero);
+    font-size: clamp(2.5rem, 1.1rem + 4.4vw, 5.4rem);
     line-height: 1.02;
     letter-spacing: -0.035em;
   }
@@ -235,6 +241,21 @@ const h = d.home;
   }
   .hero__line.accent {
     color: var(--azure-200);
+  }
+  .hero__by {
+    margin-block-start: -6px;
+    font-size: clamp(1.1rem, 1rem + 0.6vw, 1.5rem);
+    font-weight: 600;
+    color: #fff;
+  }
+  .hero__by::before {
+    content: '';
+    display: inline-block;
+    width: 28px;
+    height: 2px;
+    margin-inline-end: 12px;
+    vertical-align: middle;
+    background: var(--azure);
   }
   .hero__lead {
     max-width: 40ch;
@@ -638,7 +659,7 @@ const h = d.home;
   }
   .stats__grid {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     gap: 32px;
   }
   .stats__grid li {
@@ -676,6 +697,18 @@ const h = d.home;
     gap: clamp(32px, 6vw, 96px);
     align-items: center;
   }
+  .about__photo {
+    overflow: hidden;
+    border-radius: var(--r-lg);
+    background: #fff;
+    border: 1px solid var(--line);
+  }
+  .about__photo img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 5 / 4;
+    object-fit: contain;
+  }
   .about__copy {
     display: grid;
     gap: 22px;
@@ -687,24 +720,8 @@ const h = d.home;
     }
   }
 
-  /* ---------- Standards ---------- */
-  .standards__grid {
-    display: grid;
-    grid-template-columns: 1fr 1.3fr;
-    gap: clamp(32px, 6vw, 96px);
-    align-items: start;
-  }
+  /* ---------- Certificates strip ---------- */
   .standards__head {
     justify-items: start;
-    position: sticky;
-    top: calc(var(--header-h) + 24px);
-  }
-  @media (max-width: 960px) {
-    .standards__grid {
-      grid-template-columns: 1fr;
-    }
-    .standards__head {
-      position: static;
-    }
   }
 </style>
