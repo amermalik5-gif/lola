@@ -2,7 +2,6 @@
   "categories": [
     "basin",
     "shower",
-    "kitchen",
     "accessories"
   ],
   "finishes": [
@@ -184,85 +183,11 @@
       }
     },
     {
-      "slug": "b04-35",
-      "code": "B04-35",
-      "category": "basin",
-      "status": "available",
-      "featured": true,
-      "name": {
-        "ar": "خلاط مغسلة بمصبّ ممتد",
-        "en": "Extended-Spout Basin Mixer"
-      },
-      "description": {
-        "ar": "مصبّ طويل يمتد فوق الحوض ليصل إلى منتصفه، يناسب المغاسل الواسعة.",
-        "en": "A long spout that reaches the middle of the bowl, suited to wider basins."
-      },
-      "specs": [
-        {
-          "label": {
-            "ar": "التركيب",
-            "en": "Mounting"
-          },
-          "value": {
-            "ar": "على سطح المغسلة، فتحة واحدة",
-            "en": "Deck-mounted, single hole"
-          }
-        }
-      ],
-      "finishes": [
-        "chrome"
-      ],
-      "images": [
-        "/products/b04-35.webp"
-      ],
-      "datasheet": {
-        "ar": "",
-        "en": ""
-      }
-    },
-    {
-      "slug": "b05-35",
-      "code": "B05-35",
-      "category": "basin",
-      "status": "available",
-      "featured": true,
-      "name": {
-        "ar": "خلاط مغسلة عالٍ لأحواض الطاولة",
-        "en": "Tall Basin Mixer"
-      },
-      "description": {
-        "ar": "جسم مرتفع للمغاسل التي تُركّب فوق الطاولة.",
-        "en": "A raised body for vessel basins that sit on the countertop."
-      },
-      "specs": [
-        {
-          "label": {
-            "ar": "التركيب",
-            "en": "Mounting"
-          },
-          "value": {
-            "ar": "على الطاولة، لأحواض الطاولة",
-            "en": "Countertop, for vessel basins"
-          }
-        }
-      ],
-      "finishes": [
-        "chrome"
-      ],
-      "images": [
-        "/products/b05-35.webp"
-      ],
-      "datasheet": {
-        "ar": "",
-        "en": ""
-      }
-    },
-    {
       "slug": "sleek-basin-mixer",
       "code": null,
       "category": "basin",
       "status": "available",
-      "featured": false,
+      "featured": true,
       "name": {
         "ar": "خلاط مغسلة انسيابي",
         "en": "Sleek Basin Mixer"
@@ -332,48 +257,11 @@
       }
     },
     {
-      "slug": "c02-40",
-      "code": "C02-40",
-      "category": "shower",
-      "status": "available",
-      "featured": false,
-      "name": {
-        "ar": "خلاط حمّام كلاسيكي",
-        "en": "Classic Bath Mixer"
-      },
-      "description": {
-        "ar": "خطوط مستديرة وذراع بيضاوية، مع مصبّ للبانيو ومحوّل للدش.",
-        "en": "Rounded lines and an oval lever, with a bath spout and a shower diverter."
-      },
-      "specs": [
-        {
-          "label": {
-            "ar": "التركيب",
-            "en": "Mounting"
-          },
-          "value": {
-            "ar": "ظاهر على الحائط، بمحوّل للدش",
-            "en": "Exposed wall-mounted, with shower diverter"
-          }
-        }
-      ],
-      "finishes": [
-        "chrome"
-      ],
-      "images": [
-        "/products/c02-40.webp"
-      ],
-      "datasheet": {
-        "ar": "",
-        "en": ""
-      }
-    },
-    {
       "slug": "c03-40",
       "code": "C03-40",
       "category": "shower",
       "status": "available",
-      "featured": false,
+      "featured": true,
       "name": {
         "ar": "خلاط حمّام بخطوط مربّعة",
         "en": "Square Bath Mixer"
@@ -473,43 +361,6 @@
       ],
       "images": [
         "/products/d01-40.webp"
-      ],
-      "datasheet": {
-        "ar": "",
-        "en": ""
-      }
-    },
-    {
-      "slug": "kitchen-wall-mixer",
-      "code": null,
-      "category": "kitchen",
-      "status": "available",
-      "featured": true,
-      "name": {
-        "ar": "خلاط مطبخ جداري بمصبّ دوّار",
-        "en": "Wall-Mounted Kitchen Mixer"
-      },
-      "description": {
-        "ar": "خلاط جداري بمصبّ طويل يدور يمينًا ويسارًا فوق حوض المطبخ.",
-        "en": "A wall mixer with a long spout that swings left and right over the kitchen sink."
-      },
-      "specs": [
-        {
-          "label": {
-            "ar": "التركيب",
-            "en": "Mounting"
-          },
-          "value": {
-            "ar": "على الحائط، بمصبّ دوّار",
-            "en": "Wall-mounted, swivel spout"
-          }
-        }
-      ],
-      "finishes": [
-        "chrome"
-      ],
-      "images": [
-        "/products/kitchen-wall-mixer.webp"
       ],
       "datasheet": {
         "ar": "",

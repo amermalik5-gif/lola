@@ -108,8 +108,8 @@
     },
     "featured": {
       "kicker": "Current range",
-      "title": "Twelve models across three ranges",
-      "body": "Basin, bath and kitchen mixers in chrome, with gold and matte black coming soon.",
+      "title": "Eight models across two ranges",
+      "body": "Basin and bath mixers in chrome, with gold and matte black coming soon.",
       "cta": "All products"
     },
     "process": {
@@ -148,12 +148,12 @@
         "label": "cycles the cartridge is tested to"
       },
       {
-        "value": 12,
-        "label": "models in the 2026 catalogue"
+        "value": 8,
+        "label": "models in the current range"
       },
       {
-        "value": 3,
-        "label": "ranges: basin, bath & shower, kitchen"
+        "value": 2,
+        "label": "ranges: basin, and bath & shower"
       },
       {
         "value": 1996,
@@ -258,10 +258,10 @@
   },
   "products": {
     "title": "Products",
-    "description": "Brass basin, bath, shower and kitchen mixers, and spare parts. Saudi made, to world-class standards.",
+    "description": "Brass basin, bath and shower mixers, and spare parts. Saudi made, to world-class standards.",
     "kicker": "Products",
     "heading": "Mixers made and tested in the Kingdom",
-    "lead": "Twelve models across three ranges, as in the 2026 catalogue, with new products and finishes coming soon.",
+    "lead": "Eight models across two ranges, with new products and finishes coming soon.",
     "filterLabel": "Filter by category",
     "countOne": "product",
     "countMany": "products",

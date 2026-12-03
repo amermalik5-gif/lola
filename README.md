@@ -63,7 +63,7 @@ Each product is one entry in `items` in `content/products.json`:
 - `code` — the catalogue code, or `null` where the catalogue has none yet.
 - Mixers (basin / shower / kitchen) automatically get the shared specs in `defaults.mixerSpecs`.
 - `featured: true` puts the product in the home page carousel.
-- **Photos** live in `public/products/` as WebP, 1000×1100 on white, each with a 500×550 copy named
+- **Photos** live in `public/products/` as WebP, 1000×1100 (studio shots on grey; catalogue shots on white), each with a 500×550 copy named
   `<name>-500.webp` (used on phones). To add or replace one, provide both sizes and point `images`
   at the large one; extra images show as thumbnails.
 - **Datasheets:** put PDFs in `public/downloads/` and set e.g. `"ar": "/downloads/B01-35-ar.pdf"`.
@@ -128,8 +128,7 @@ These are placeholders or need sign-off. Each is in `content/` unless noted.
 
 - [ ] Phone, WhatsApp number, email, factory address, map link (`site.json`)
 - [ ] Social media handles (`site.json`); the strategy notes they still need reserving
-- [ ] Codes for the items the catalogue lists without one: Sleek Basin Mixer, Wall-Mounted Kitchen
-      Mixer, and the six coming-soon items
+- [ ] Codes for the items the catalogue lists without one: Sleek Basin Mixer and the six coming-soon items
 - [ ] Higher-resolution product photos (the catalogue images are 500–1000 px)
 - [ ] Factory photography (the site shows labelled placeholders)
 - [ ] Cartridge "250,000 cycles" — publish only with the lab report
