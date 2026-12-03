@@ -72,7 +72,7 @@ const h = d.home;
   </section>
 
   <!-- ============ FEATURED ============ -->
-  <section class="featured section--mist" id="products" data-hscroll>
+  <section class="featured section--mist" id="products">
     <div class="featured__inner">
       <div class="wrap featured__head">
         <div class="section-head">
@@ -80,10 +80,16 @@ const h = d.home;
           <h2 class="h-display" data-split>{h.featured.title}</h2>
           <p class="lead" data-reveal>{h.featured.body}</p>
         </div>
-        <a class="link-arrow" href={url(lang, 'products')} data-reveal>{h.featured.cta}<Icon name="arrow" /></a>
+        <div class="featured__nav">
+          <a class="link-arrow" href={url(lang, 'products')} data-reveal>{h.featured.cta}<Icon name="arrow" /></a>
+          <div class="featured__arrows">
+            <button type="button" class="featured__arrow featured__arrow--prev" data-rail-prev aria-label={lang === 'ar' ? 'السابق' : 'Previous'}><Icon name="arrow" /></button>
+            <button type="button" class="featured__arrow" data-rail-next aria-label={lang === 'ar' ? 'التالي' : 'Next'}><Icon name="arrow" /></button>
+          </div>
+        </div>
       </div>
-      <div class="featured__viewport">
-        <ul role="list" class="featured__track" data-hscroll-track>
+      <div class="featured__viewport" data-rail>
+        <ul role="list" class="featured__track">
           {featured.map((p) => <li><ProductCard product={p} lang={lang} /></li>)}
           <li class="featured__more">
             <a href={url(lang, 'products')}>
@@ -380,6 +386,9 @@ const h = d.home;
   }
 
   /* ---------- Values ---------- */
+  .values {
+    padding-block-end: clamp(64px, 8vw, 112px);
+  }
   .values__title {
     max-width: 20ch;
   }
@@ -424,10 +433,18 @@ const h = d.home;
   .featured__head .section-head {
     margin: 0;
   }
+  /* a plain sideways-scrolling row: swipe, trackpad or the arrow buttons; the page itself never pins */
   .featured__viewport {
-    padding-inline: var(--gutter);
-    max-width: calc(var(--maxw) + 0px);
-    margin-inline: auto;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter);
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+    padding-inline: max(var(--gutter), calc((100vw - var(--maxw)) / 2 + var(--gutter)));
+    padding-block-end: 8px;
+  }
+  .featured__viewport::-webkit-scrollbar {
+    display: none;
   }
   .featured__track {
     display: flex;
@@ -435,26 +452,52 @@ const h = d.home;
     width: max-content;
   }
   .featured__track > li {
-    width: clamp(260px, 25vw, 340px);
+    width: clamp(260px, 24vw, 320px);
     flex: none;
+    scroll-snap-align: start;
   }
-  /* On desktop the rail is pinned, so the whole section must fit under the header. */
-  @media (min-width: 1025px) {
-    .featured {
-      padding-block: clamp(32px, 5vh, 56px);
-    }
-    .featured__head {
-      margin-block-end: clamp(20px, 3vh, 32px);
-    }
-    .featured__head .section-head {
-      gap: 10px;
-    }
-    .featured__head .h-display {
-      font-size: var(--fs-2);
-    }
-    .featured__track > li {
-      width: clamp(220px, min(24vw, calc((100svh - 480px) / 1.1)), 340px);
-    }
+  .featured__nav {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+  .featured__arrows {
+    display: flex;
+    gap: 8px;
+  }
+  .featured__arrow {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border: 0;
+    border-radius: 50%;
+    background: #fff;
+    color: var(--atlantic);
+    box-shadow: inset 0 0 0 1px var(--line);
+    cursor: pointer;
+    transition: background-color 0.3s, color 0.3s, opacity 0.3s;
+  }
+  .featured__arrow :global(svg) {
+    width: 20px;
+    height: 20px;
+  }
+  .featured__arrow--prev :global(svg) {
+    transform: scaleX(-1);
+  }
+  :global([dir='rtl']) .featured__arrow :global(svg) {
+    transform: scaleX(-1);
+  }
+  :global([dir='rtl']) .featured__arrow--prev :global(svg) {
+    transform: none;
+  }
+  .featured__arrow:hover:not(:disabled) {
+    background: var(--atlantic);
+    color: #fff;
+  }
+  .featured__arrow:disabled {
+    opacity: 0.35;
+    cursor: default;
   }
   .featured__more a {
     display: grid;
@@ -487,22 +530,15 @@ const h = d.home;
     transform: scaleX(-1);
   }
   @media (max-width: 1024px) {
-    .featured__viewport {
-      overflow-x: auto;
-      scroll-snap-type: x mandatory;
-      scrollbar-width: none;
-      padding-block-end: 8px;
-    }
-    .featured__viewport::-webkit-scrollbar {
-      display: none;
-    }
     .featured__track > li {
-      scroll-snap-align: start;
       width: min(78vw, 320px);
     }
     .featured__head {
       flex-direction: column;
       align-items: start;
+    }
+    .featured__arrows {
+      display: none;
     }
   }
 

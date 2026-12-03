@@ -13,9 +13,6 @@ const $$ = <T extends Element = HTMLElement>(sel: string, root: ParentNode = doc
 /* ---------- Smooth scroll ---------- */
 
 let lenis: Lenis | null = null;
-/** Set while a pinned section sits under the header, so the header doesn't hide and leave a gap. */
-let holdHeader = false;
-let refreshHeader = () => {};
 if (!reduced) {
   // in-page anchor links (#certificates etc.) scroll smoothly and stop below the fixed header
   lenis = new Lenis({ lerp: 0.11, wheelMultiplier: 0.95, anchors: { offset: -96 } });
@@ -43,13 +40,12 @@ function header() {
   const update = () => {
     const y = window.scrollY;
     el.classList.toggle('is-solid', always || y > 24);
-    if (y > 480 && y > last + 2 && !holdHeader) el.classList.add('is-hidden');
-    if (y < last - 2 || y <= 480 || holdHeader) el.classList.remove('is-hidden');
+    if (y > 480 && y > last + 2) el.classList.add('is-hidden');
+    if (y < last - 2 || y <= 480) el.classList.remove('is-hidden');
     document.documentElement.classList.toggle('header-hidden', el.classList.contains('is-hidden'));
     last = y;
   };
   update();
-  refreshHeader = update;
   window.addEventListener('scroll', update, { passive: true });
   // keyboard users tabbing into a hidden header bring it back
   el.addEventListener('focusin', () => {
@@ -276,33 +272,28 @@ function processSteps() {
   });
 }
 
-/* ---------- Featured products: horizontal travel on desktop ---------- */
+/* ---------- Featured products: a native sideways rail with arrow buttons ---------- */
 
-function hscroll() {
-  const root = document.querySelector<HTMLElement>('[data-hscroll]');
-  const track = root?.querySelector<HTMLElement>('[data-hscroll-track]');
-  if (!root || !track || reduced) return;
-  const mm = gsap.matchMedia();
-  mm.add('(min-width: 1025px)', () => {
-    const distance = () => Math.max(0, track.scrollWidth - root.clientWidth);
-    gsap.to(track, {
-      x: () => distance() * (rtl ? 1 : -1),
-      ease: 'none',
-      scrollTrigger: {
-        trigger: root,
-        start: 'top top+=' + (document.querySelector('[data-header]')?.clientHeight ?? 0),
-        end: () => `+=${distance()}`,
-        pin: true,
-        scrub: 1,
-        invalidateOnRefresh: true,
-        // pins first, so every trigger below includes their scroll length
-        refreshPriority: 1,
-        onToggle: (self) => {
-          holdHeader = self.isActive;
-          refreshHeader();
-        },
-      },
-    });
+function rails() {
+  $$('[data-rail]').forEach((rail) => {
+    const section = rail.closest('section');
+    const prev = section?.querySelector<HTMLButtonElement>('[data-rail-prev]');
+    const next = section?.querySelector<HTMLButtonElement>('[data-rail-next]');
+    if (!prev || !next) return;
+    // in RTL the row runs right-to-left and scrollLeft counts down from 0
+    const dir = rtl ? -1 : 1;
+    const step = () => (rail.querySelector('li')?.getBoundingClientRect().width ?? 300) + 20;
+    const update = () => {
+      const end = rail.scrollWidth - rail.clientWidth;
+      const pos = Math.abs(rail.scrollLeft);
+      prev.disabled = pos < 4;
+      next.disabled = pos > end - 4;
+    };
+    prev.addEventListener('click', () => rail.scrollBy({ left: -step() * dir, behavior: reduced ? 'auto' : 'smooth' }));
+    next.addEventListener('click', () => rail.scrollBy({ left: step() * dir, behavior: reduced ? 'auto' : 'smooth' }));
+    rail.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
   });
 }
 
@@ -362,8 +353,8 @@ function pauseOffscreen() {
 /* ---------- Boot ---------- */
 
 header();
-hscroll();
 processSteps();
+rails();
 reveals();
 drawings();
 petals();
