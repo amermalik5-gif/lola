@@ -8,16 +8,13 @@ import CertList from '../../components/CertList.astro';
 import PhotoSlot from '../../components/PhotoSlot.astro';
 import DistributorCTA from '../../components/DistributorCTA.astro';
 import { t, url, localeParams, type Lang } from '../../lib/i18n';
-import { featured, bySlug } from '../../lib/products';
+import { featured } from '../../lib/products';
 import productData from '../../../content/products.json';
 
 export const getStaticPaths = localeParams;
 const { lang } = Astro.props as { lang: Lang };
 const d = t(lang);
 const h = d.home;
-// The catalogue cover product leads the hero.
-const heroProduct = bySlug('sleek-basin-mixer')!;
-const heroName = heroProduct.name[lang];
 ---
 <Base lang={lang} title={h.title}>
   <!-- ============ HERO ============ -->
@@ -43,14 +40,10 @@ const heroName = heroProduct.name[lang];
 
       <div class="hero__stage" data-hero-stage>
         <div class="hero__product" data-hero-product>
-          <img class="hero__img" src="/hero-mixer.webp" alt={heroName} width="902" height="856" fetchpriority="high" decoding="async" />
+          <img class="hero__img" src="/hero-mixer.webp" alt={lang === 'ar' ? 'خلاط مغسلة من اللؤلؤة' : 'Loaloah basin mixer'} width="902" height="856" fetchpriority="high" decoding="async" />
           <span class="hero__sheen" aria-hidden="true"></span>
           <span class="hero__drop" aria-hidden="true"></span>
         </div>
-        <a class="hero__tag" href={url(lang, `products/${heroProduct.slug}`)} data-hero-fade>
-          <span class="hero__tag-k">{d.common.viewProduct}</span>
-          <span class="hero__tag-n" dir="auto">{heroName}</span>
-        </a>
       </div>
     </div>
   </section>
@@ -341,32 +334,6 @@ const heroName = heroProduct.name[lang];
     66% { opacity: 1; transform: translateY(2600%) scale(0.85, 1.4); }
     67%, 100% { opacity: 0; transform: translateY(2600%) scale(0.85, 1.4); }
   }
-  .hero__tag {
-    position: absolute;
-    top: 6%;
-    left: 4%;
-    display: grid;
-    gap: 2px;
-    padding: 12px 18px;
-    border-radius: var(--r);
-    background: rgba(255, 255, 255, 0.1);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18);
-    text-decoration: none;
-    transition: background-color 0.3s;
-  }
-  .hero__tag:hover {
-    background: rgba(255, 255, 255, 0.2);
-  }
-  .hero__tag-k {
-    font-size: var(--fs-micro);
-    color: var(--text-on-dark-2);
-  }
-  .hero__tag-n {
-    font-weight: 600;
-  }
-
   @media (max-width: 1024px) {
     .hero {
       min-height: auto;
@@ -385,10 +352,6 @@ const heroName = heroProduct.name[lang];
   @media (max-width: 560px) {
     .hero__facts {
       gap: 14px 24px;
-    }
-    .hero__tag {
-      top: 2%;
-      padding: 10px 14px;
     }
   }
 
