@@ -90,8 +90,8 @@ Follows **Loaloah Brand Identity Guidelines V1.0 (Oct 2026)**.
 All motion is in `src/scripts/motion.ts` and switches off for visitors with
 "reduce motion" enabled.
 
-- **Hero** — the catalogue cover mixer (`public/hero-mixer.webp`, transparent cut-out) bleeding off the
-  bottom edge, with a band of light sweeping across the chrome only, a slight turn towards the
+- **Hero** — the B04-35 studio photo cut out of its background (`public/hero-mixer.webp`, transparent),
+  fading into the blue at the bottom, with a band of light sweeping across the chrome only, a slight turn towards the
   pointer, and a pearl-like drop forming at the spout lip and falling.
 - Smooth scrolling (Lenis), headings revealed line by line (whole words, so Arabic letters stay
   joined), technical drawings that draw themselves, a scroll-velocity marquee, a pinned factory

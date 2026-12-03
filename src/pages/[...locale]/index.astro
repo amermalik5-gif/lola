@@ -40,7 +40,7 @@ const h = d.home;
 
       <div class="hero__stage" data-hero-stage>
         <div class="hero__product" data-hero-product>
-          <img class="hero__img" src="/hero-mixer.webp" alt={lang === 'ar' ? 'خلاط مغسلة من اللؤلؤة' : 'Loaloah basin mixer'} width="902" height="856" fetchpriority="high" decoding="async" />
+          <img class="hero__img" src="/hero-mixer.webp" alt={lang === 'ar' ? 'خلاط مغسلة بمصبّ ممتد B04-35 من اللؤلؤة' : 'Loaloah B04-35 Extended-Spout Basin Mixer'} width="1100" height="1048" fetchpriority="high" decoding="async" />
           <span class="hero__sheen" aria-hidden="true"></span>
           <span class="hero__drop" aria-hidden="true"></span>
         </div>
@@ -282,6 +282,9 @@ const h = d.home;
     width: 100%;
     height: auto;
     filter: drop-shadow(0 50px 60px rgba(1, 20, 45, 0.45));
+    /* the body fades into the blue instead of ending in a hard crop */
+    -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent 98%);
+    mask-image: linear-gradient(to bottom, #000 70%, transparent 98%);
   }
   /* a band of light travelling across the chrome only */
   :global(.hero.is-paused) .hero__sheen,
@@ -307,8 +310,8 @@ const h = d.home;
   /* the pearl: a drop forms at the spout lip and falls */
   .hero__drop {
     position: absolute;
-    left: 7.3%;
-    top: 44.4%;
+    left: 16.8%;
+    top: 49.6%;
     width: 2.1%;
     aspect-ratio: 1;
     margin-left: -1.05%;
