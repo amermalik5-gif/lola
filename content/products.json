@@ -366,12 +366,12 @@
       "published": true,
       "featured": false,
       "name": {
-        "ar": "خلاط دش جداري",
-        "en": "Wall Shower Mixer"
+        "ar": "خلاط شطاف جداري",
+        "en": "Wall Bidet Mixer"
       },
       "description": {
-        "ar": "خلاط دش ظاهر على الحائط، بمخرج سفلي لخرطوم الدش.",
-        "en": "An exposed wall-mounted shower mixer with a lower outlet for the shower hose."
+        "ar": "خلاط شطاف ظاهر على الحائط، بمخرج سفلي لخرطوم الشطاف.",
+        "en": "An exposed wall-mounted bidet (shattaf) mixer with a lower outlet for the spray hose."
       },
       "specs": [
         {
